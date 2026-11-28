@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #faf6f0;
+  color: #0d0d0d;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-atelier-black px-6 py-3.5 text-base font-semibold text-atelier-cream transition hover:bg-atelier-charcoal active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center rounded-md bg-atelier-gold px-6 py-3.5 text-base font-semibold text-atelier-black transition hover:bg-atelier-goldDark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-md border-2 border-atelier-black px-6 py-3 text-base font-semibold text-atelier-black transition hover:bg-atelier-black hover:text-atelier-cream;
+  }
+}
