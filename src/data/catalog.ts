@@ -58,23 +58,31 @@ export interface ShippingZone {
   codEligible: boolean;
 }
 
+
 export const STORE_CONFIG = {
   brandName: "Atelier Fashion",
   originCity: "Uyo, Akwa Ibom, Nigeria",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348000000000",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2349123208526",
+  phones: ["09123208526", "07078365551"],
+  email: "daramfonsilas@gmail.com",
+  instagramHandle: "@dharasilas",
+  instagramUrl: "https://www.instagram.com/dharasilas?utm_source=qr&dmpr=dmVnamljbHhvZTZu",
   depositPercent: 60,
   bankDetails: {
-    bankName: "GTBank (Guaranty Trust Bank)",
-    accountName: "Atelier Fashion Studio Ltd",
-    accountNumber: "0123456789",
+    bankName: "",
+    accountName: "",
+    accountNumber: "",
     usdNoteEn: "For USD transfers, contact us on WhatsApp or pay smoothly with card via Paystack.",
     usdNoteFr: "Pour les virements en USD, contactez-nous sur WhatsApp ou payez par carte via Paystack.",
   },
   promoCodes: {
-    ATELIER10: 10, // 10% off subtotal
-    UYO5: 5, // 5% off subtotal
+    ATELIER10: 10,
+    UYO5: 5,
   } as Record<string, number>,
 };
+
+
+
 
 export const SHIPPING_ZONES: ShippingZone[] = [
   {
