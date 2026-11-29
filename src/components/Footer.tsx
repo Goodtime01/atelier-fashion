@@ -123,15 +123,25 @@ export function Footer() {
               ? "Expédition depuis Uyo vers Uyo, Lagos, tout le Nigeria & l'international (DHL)."
               : "Dispatched from Uyo to Uyo, Lagos, All Nigeria & Worldwide (DHL Express)."}
           </p>
-          <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-            <span className="rounded border border-atelier-gold/40 px-2.5 py-1">Paystack</span>
-            <span className="rounded border border-atelier-gold/40 px-2.5 py-1">
+        
+
+
+<div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+            <Link href="/checkout" className="rounded border border-atelier-gold/40 px-2.5 py-1 hover:bg-atelier-gold hover:text-atelier-black">
+              Paystack
+            </Link>
+            <Link href="/checkout" className="rounded border border-atelier-gold/40 px-2.5 py-1 hover:bg-atelier-gold hover:text-atelier-black">
               {locale === "fr" ? "Virement" : "Bank Transfer"}
-            </span>
-            <span className="rounded border border-atelier-gold/40 px-2.5 py-1">
+            </Link>
+            <Link href="/checkout" className="rounded border border-atelier-gold/40 px-2.5 py-1 hover:bg-atelier-gold hover:text-atelier-black">
               {locale === "fr" ? "Paiement livraison (Uyo/Lagos)" : "Pay on Delivery (Uyo/Lagos)"}
-            </span>
+            </Link>
           </div>
+
+
+
+
+
         </div>
       </div>
 
