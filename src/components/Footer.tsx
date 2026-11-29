@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { STORE_CONFIG } from "@/data/catalog";
 import { useAtelierStore } from "@/store/useAtelierStore";
 import { TRANSLATIONS } from "@/i18n/translations";
 
@@ -26,7 +27,6 @@ export function Footer() {
 
   return (
     <footer className="mt-16 bg-atelier-black text-atelier-cream">
-      {/* Newsletter Strip */}
       <div className="border-b border-atelier-charcoal bg-atelier-charcoal/60 px-4 py-10">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-5 text-center md:flex-row md:text-left">
           <div>
@@ -60,21 +60,38 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Main Footer Grid */}
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <h4 className="font-serif text-lg font-bold text-atelier-gold">ATELIER FASHION</h4>
           <p className="mt-3 text-sm leading-relaxed text-atelier-sand/80">
             {locale === "fr"
-              ? "Maison de couture basée à Uyo, Nigeria. Confection sur commande (80 %) & Prêt-à-porter (20 %) livrés dans le monde entier."
-              : "Bespoke & ready-to-wear fashion studio in Uyo, Nigeria. From Uyo to Lagos, Nationwide & Worldwide."}
+              ? "Maison de couture à Uyo, Nigeria. Confection sur commande (80 %) & Prêt-à-porter (20 %)."
+              : "Bespoke & ready-to-wear studio in Uyo, Nigeria. From Uyo to Lagos, Nationwide & Worldwide."}
           </p>
+          <div className="mt-3 space-y-1 text-xs text-atelier-sand">
+            <p>Tel / WhatsApp: {STORE_CONFIG.phones.join(" | ")}</p>
+            <p>
+              Email:{" "}
+              <a href={`mailto:${STORE_CONFIG.email}`} className="underline hover:text-atelier-gold">
+                {STORE_CONFIG.email}
+              </a>
+            </p>
+            <p>
+              Instagram:{" "}
+              <a
+                href={STORE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-atelier-gold underline"
+              >
+                {STORE_CONFIG.instagramHandle}
+              </a>
+            </p>
+          </div>
         </div>
 
         <div>
-          <h4 className="text-sm font-bold uppercase tracking-wider text-atelier-gold">
-            {t.nav.shop}
-          </h4>
+          <h4 className="text-sm font-bold uppercase tracking-wider text-atelier-gold">{t.nav.shop}</h4>
           <ul className="mt-3 space-y-2 text-sm text-atelier-sand/90">
             <li><Link href="/shop?section=nigerian" className="hover:text-atelier-gold">{t.sections.nigerian}</Link></li>
             <li><Link href="/shop?section=african" className="hover:text-atelier-gold">{t.sections.african}</Link></li>
