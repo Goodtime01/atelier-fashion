@@ -69,9 +69,9 @@ export const STORE_CONFIG = {
   instagramUrl: "https://www.instagram.com/dharasilas?utm_source=qr&dmpr=dmVnamljbHhvZTZu",
   depositPercent: 60,
   bankDetails: {
-    bankName: "",
-    accountName: "",
-    accountNumber: "",
+    bankName: "Opay",
+    accountName: "DARAMFON BASSEY SILAS",
+    accountNumber: "7078365551",
     usdNoteEn: "For USD transfers, contact us on WhatsApp or pay smoothly with card via Paystack.",
     usdNoteFr: "Pour les virements en USD, contactez-nous sur WhatsApp ou payez par carte via Paystack.",
   },
@@ -161,7 +161,7 @@ export const PRODUCTS: Product[] = [
     reviews: [
       {
         id: "rev-1",
-        author: "Iniobong E.",
+        author: "ETINI OBOP",
         city: "Uyo",
         rating: 5,
         commentEn: "The corset fit my waist perfectly without even needing a fitting!",
