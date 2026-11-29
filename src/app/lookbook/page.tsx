@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PRODUCTS } from "@/data/catalog";
+import { PRODUCTS, STORE_CONFIG } from "@/data/catalog";
 import { useAtelierStore } from "@/store/useAtelierStore";
 
 export default function LookbookPage() {
@@ -12,7 +12,7 @@ export default function LookbookPage() {
       <h1 className="font-serif text-3xl font-bold">Lookbook — Uyo to the World</h1>
       <p className="mt-2 text-sm text-atelier-charcoal/80">
         {locale === "fr"
-          ? "Découvrez nos silhouettes phares en boutique et sur Instagram."
+          ? "Découvrez nos silhouettes phares et suivez-nous sur Instagram."
           : "Styled editorial looks from our Uyo atelier."}
       </p>
 
@@ -41,14 +41,21 @@ export default function LookbookPage() {
         ))}
       </div>
 
-      {/* Instagram Feed Placeholder */}
-      <div className="mt-12 rounded-xl border border-dashed border-atelier-gold bg-white p-8 text-center">
-        <p className="font-serif text-xl font-bold">@atelierfashion</p>
+      <div className="mt-12 rounded-xl border border-atelier-gold bg-white p-8 text-center">
+        <p className="font-serif text-2xl font-bold">{STORE_CONFIG.instagramHandle}</p>
         <p className="mt-2 text-sm text-atelier-charcoal/70">
           {locale === "fr"
-            ? "Emplacement flux Instagram — connectez votre widget Instagram ici."
-            : "Instagram Feed Embed Placeholder — drop your Elfsight/Behold widget code here."}
+            ? "Suivez nos coulisses, essayages et nouveautés à Uyo sur Instagram."
+            : "See behind-the-scenes fittings, new drops & client slay on Instagram."}
         </p>
+        <a
+          href={STORE_CONFIG.instagramUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="btn-gold mt-4 inline-flex"
+        >
+          {locale === "fr" ? "Ouvrir Instagram (@dharasilas)" : "Follow @dharasilas on Instagram"}
+        </a>
       </div>
     </div>
   );
