@@ -15,12 +15,51 @@ export interface SendEmailInput {
   attachments?: EmailAttachment[];
 }
 
-async function sendViaGmail(input: SendEmailInput) {
-  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
-    console.warn("Gmail credentials missing in env — skipped email:", input.subject);
+async function sendViaResend(input: SendEmailInput) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.warn("RESEND_API_KEY missing — skipped email:", input.subject);
     return;
   }
 
+  const fromAddress = process.env.EMAIL_FROM || "onboarding@resend.dev";
+
+  const body: Record<string, unknown> = {
+    from: `Atelier Fashion <${fromAddress}>`,
+    to: [input.to],
+    subject: input.subject,
+    html: input.html,
+  };
+
+  if (input.replyTo) {
+    body.reply_to = [input.replyTo];
+  }
+
+  if (input.attachments && input.attachments.length > 0) {
+    body.attachments = input.attachments.map((a) => ({
+      filename: a.filename,
+      content: a.content.toString("base64"),
+    }));
+  }
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    // Do not crash checkout if Resend free sandbox blocks unverified customer domains
+    console.warn("Resend warning:", res.status, errText);
+  }
+}
+
+async function sendViaGmail(input: SendEmailInput) {
+  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) return;
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
@@ -28,7 +67,6 @@ async function sendViaGmail(input: SendEmailInput) {
       pass: process.env.GMAIL_APP_PASSWORD,
     },
   });
-
   await transporter.sendMail({
     from: `"Atelier Fashion" <${process.env.EMAIL_FROM || process.env.GMAIL_USER}>`,
     to: input.to,
@@ -41,38 +79,16 @@ async function sendViaGmail(input: SendEmailInput) {
 
 /*
 // PHASE 2 (BREVO INTEGRATION POINT):
-// When ready to switch from Gmail to Brevo:
-// 1. Set EMAIL_PROVIDER=brevo and BREVO_API_KEY in Vercel Environment Variables
-// 2. Uncomment this block and call it in sendEmail() below
-async function sendViaBrevo(input: SendEmailInput) {
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-      "api-key": process.env.BREVO_API_KEY || "",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      sender: { name: "Atelier Fashion", email: process.env.EMAIL_FROM },
-      to: [{ email: input.to }],
-      subject: input.subject,
-      htmlContent: input.html,
-      attachment: input.attachments?.map((a) => ({
-        name: a.filename,
-        content: a.content.toString("base64"),
-      })),
-    }),
-  });
-  if (!res.ok) throw new Error(`Brevo error: ${res.status}`);
-}
+// Set EMAIL_PROVIDER=brevo and BREVO_API_KEY in Vercel, then swap in sendViaBrevo(input).
 */
 
 export async function sendEmail(input: SendEmailInput) {
-  const provider = process.env.EMAIL_PROVIDER || "gmail";
-  if (provider === "brevo") {
-    // Switch to sendViaBrevo(input) in Phase 2
-    console.warn("EMAIL_PROVIDER=brevo selected. Uncomment sendViaBrevo in src/lib/email.ts.");
+  const provider = process.env.EMAIL_PROVIDER || "resend";
+  if (provider === "gmail") {
+    await sendViaGmail(input);
+    return;
   }
-  await sendViaGmail(input);
+  await sendViaResend(input);
 }
 
 export function buildOrderEmailHtml(params: {
@@ -92,7 +108,7 @@ export function buildOrderEmailHtml(params: {
 
   const html = `
     <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; background: #FAF6F0; color: #0D0D0D; padding: 28px; border: 1px solid #E5DCCB;">
-      <h2 style="margin: 0 0 8px; color: #0D0D0D;">ATELIER FASHION</h2>
+      <h2 style="margin: 0 0 8px;">ATELIER FASHION</h2>
       <p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 2px; color: #A4843D;">
         ${isFr ? "D'UYO AU MONDE ENTIER" : "FROM UYO TO THE WORLD"}
       </p>
@@ -118,8 +134,8 @@ export function buildOrderEmailHtml(params: {
       <p style="font-family: sans-serif; font-size: 14px;">
         ${
           isFr
-            ? "Notre équipe d'Uyo vous contactera très vite sur WhatsApp pour confirmer la suite."
-            : "Our Uyo studio team will contact you on WhatsApp shortly with updates."
+            ? "Notre équipe d'Uyo vous contactera très vite sur WhatsApp."
+            : "Our Uyo studio team will contact you on WhatsApp shortly."
         }
       </p>
     </div>
