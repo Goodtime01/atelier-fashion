@@ -153,8 +153,8 @@ export default function HomePage() {
             {[
               {
                 name: "Etini Obop. — Uyo",
-                textEn: "My Ankara mermaid gown fit like a dream. Tailored in 8 days!",
-                textFr: "Ma robe sirène Ankara allait parfaitement. Confectionnée en 8 jours !",
+                textEn: "My Ankara dress fit like a dream. Tailored in 8 days!",
+                textFr: "Ma robe Ankara me va à merveille. Faite sur mesure en 8 jours.!",
               },
               {
                 name: "Chidi O. — Lagos",
