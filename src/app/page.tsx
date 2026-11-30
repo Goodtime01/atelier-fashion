@@ -152,7 +152,7 @@ export default function HomePage() {
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
               {
-                name: "Iniobong E. — Uyo",
+                name: "Etini Obop. — Uyo",
                 textEn: "My Ankara mermaid gown fit like a dream. Tailored in 8 days!",
                 textFr: "Ma robe sirène Ankara allait parfaitement. Confectionnée en 8 jours !",
               },
