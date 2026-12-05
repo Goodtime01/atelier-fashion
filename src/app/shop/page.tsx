@@ -2,7 +2,8 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { PRODUCTS, type GenderKey, type SectionKey } from "@/data/catalog";
+import type { GenderKey, SectionKey } from "@/data/catalog";
+import { useProducts } from "@/hooks/useProducts";
 import { useAtelierStore } from "@/store/useAtelierStore";
 import { TRANSLATIONS } from "@/i18n/translations";
 import { ProductCard } from "@/components/ProductCard";
@@ -10,6 +11,7 @@ import { ProductCard } from "@/components/ProductCard";
 function ShopContent() {
   const params = useSearchParams();
   const { locale } = useAtelierStore();
+  const products = useProducts();
   const t = TRANSLATIONS[locale];
 
   const [section, setSection] = useState<"all" | SectionKey>("all");
@@ -27,7 +29,7 @@ function ShopContent() {
     if (q) setSearch(q);
   }, [params]);
 
-  const filtered = PRODUCTS.filter((p) => {
+  const filtered = products.filter((p) => {
     if (section !== "all" && p.section !== section) return false;
     if (gender !== "all" && p.gender !== gender && p.gender !== "unisex") return false;
     if (availability === "mto" && !p.isMadeToOrder) return false;
@@ -53,7 +55,6 @@ function ShopContent() {
     <div className="mx-auto max-w-7xl px-4 py-10">
       <h1 className="font-serif text-3xl font-bold">{t.shop.title}</h1>
 
-      {/* Filters Bar */}
       <div className="mt-6 grid gap-3 rounded-xl border border-atelier-sand bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
         <input
           type="text"
@@ -108,7 +109,6 @@ function ShopContent() {
         </select>
       </div>
 
-      {/* Results */}
       {filtered.length === 0 ? (
         <div className="py-20 text-center">
           <p className="text-base">{t.shop.noResults}</p>
