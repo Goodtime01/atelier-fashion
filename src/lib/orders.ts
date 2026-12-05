@@ -1,4 +1,8 @@
 import crypto from "crypto";
+
+import { getLiveProducts } from "@/lib/supabaseProducts";
+
+
 import { PRODUCTS, SHIPPING_ZONES, STORE_CONFIG, type FulfillmentKey } from "@/data/catalog";
 import type { Currency } from "@/store/useAtelierStore";
 import type { Locale } from "@/i18n/translations";
