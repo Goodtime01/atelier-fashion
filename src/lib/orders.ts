@@ -1,9 +1,6 @@
 import crypto from "crypto";
-
+import { SHIPPING_ZONES, STORE_CONFIG, type FulfillmentKey } from "@/data/catalog";
 import { getLiveProducts } from "@/lib/supabaseProducts";
-
-
-import { PRODUCTS, SHIPPING_ZONES, STORE_CONFIG, type FulfillmentKey } from "@/data/catalog";
 import type { Currency } from "@/store/useAtelierStore";
 import type { Locale } from "@/i18n/translations";
 
@@ -34,12 +31,12 @@ export interface CalculatedOrder {
   itemsSummary: string[];
 }
 
-async function calculateAuthoritativeOrder(input: {
+export async function calculateAuthoritativeOrder(input: {
   items: CheckoutItemPayload[];
   zoneId: string;
   splitMixedShipping?: boolean;
   promoCode?: string;
-}): CalculatedOrder {
+}): Promise<CalculatedOrder> {
   if (!Array.isArray(input.items) || input.items.length === 0) {
     throw new Error("EMPTY_CART");
   }
@@ -47,15 +44,16 @@ async function calculateAuthoritativeOrder(input: {
   const zone = SHIPPING_ZONES.find((z) => z.id === input.zoneId);
   if (!zone) throw new Error("INVALID_SHIPPING_ZONE");
 
+  const liveProducts = await getLiveProducts();
+
   let subtotalNgn = 0;
   let subtotalUsd = 0;
   let hasMto = false;
   let hasRtw = false;
   const itemsSummary: string[] = [];
 
-const liveProducts = await getLiveProducts();
   for (const item of input.items) {
-    const product = liveProducts.find(p) => p.id === item.product(Id);
+    const product = liveProducts.find((p) => p.id === item.productId);
     if (!product) throw new Error("PRODUCT_NOT_FOUND");
     const qty = Math.max(1, Math.min(20, Number(item.quantity) || 1));
 
@@ -95,8 +93,6 @@ const liveProducts = await getLiveProducts();
 
   const totalNgn = Math.max(0, subtotalNgn + deliveryNgn - discountNgn);
   const totalUsd = Math.max(0, subtotalUsd + deliveryUsd - discountUsd);
-
-  // COD allowed ONLY for Ready-to-Wear in Uyo/Lagos under ₦250,000
   const codEligible = zone.codEligible && !hasMto && subtotalNgn <= 250000;
 
   return {
@@ -166,7 +162,6 @@ export function verifyOrderToken(token: string): OrderRecord | null {
   }
 }
 
-/** Optional Supabase REST persistence (runs automatically if SUPABASE_URL is set) */
 export async function saveOrderToSupabase(order: OrderRecord & { reference?: string }) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
