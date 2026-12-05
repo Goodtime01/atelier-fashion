@@ -14,7 +14,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "CONSENT_REQUIRED" }, { status: 400 });
     }
 
-    const calc = calculateAuthoritativeOrder({
+    const calc = await calculateAuthoritativeOrder({
       items: body.items,
       zoneId: body.zoneId,
       splitMixedShipping: Boolean(body.splitMixedShipping),
