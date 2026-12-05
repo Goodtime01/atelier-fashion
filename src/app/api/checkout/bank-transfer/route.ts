@@ -24,7 +24,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "INVALID_PROOF_FILE" }, { status: 400 });
     }
 
-    const calc = calculateAuthoritativeOrder({
+    const calc = await calculateAuthoritativeOrder({
       items: payload.items,
       zoneId: payload.zoneId,
       splitMixedShipping: Boolean(payload.splitMixedShipping),
