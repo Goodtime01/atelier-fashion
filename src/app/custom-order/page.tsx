@@ -1,18 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { PRODUCTS } from "@/data/catalog";
+import { useProducts } from "@/hooks/useProducts";
 import { formatMoney, useAtelierStore } from "@/store/useAtelierStore";
 import { MeasurementForm } from "@/components/MeasurementForm";
 
 export default function CustomOrderPage() {
   const { locale, currency, addToCart } = useAtelierStore();
-  const [selectedProdId, setSelectedProdId] = useState(PRODUCTS[0].id);
-  const [fabricId, setFabricId] = useState(PRODUCTS[0].fabrics[0].id);
+  const products = useProducts();
+
+  const [selectedProdId, setSelectedProdId] = useState(products[0].id);
+  const [fabricId, setFabricId] = useState(products[0].fabrics[0].id);
   const [payDepositOnly, setPayDepositOnly] = useState(true);
   const [meas, setMeas] = useState<Record<string, string>>({});
 
-  const product = PRODUCTS.find((p) => p.id === selectedProdId) || PRODUCTS[0];
+  const product = products.find((p) => p.id === selectedProdId) || products[0];
   const fabric = product.fabrics.find((f) => f.id === fabricId) || product.fabrics[0];
   const fullNgn = product.priceNgn + (fabric?.extraNgn || 0);
   const fullUsd = product.priceUsd + (fabric?.extraUsd || 0);
@@ -57,7 +59,7 @@ export default function CustomOrderPage() {
             {locale === "fr" ? "1. Choisir le style de base" : "1. Choose Base Style"}
           </h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {PRODUCTS.map((p) => (
+            {products.map((p) => (
               <button
                 key={p.id}
                 type="button"
