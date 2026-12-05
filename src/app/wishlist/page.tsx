@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { PRODUCTS } from "@/data/catalog";
+import { useProducts } from "@/hooks/useProducts";
 import { useAtelierStore } from "@/store/useAtelierStore";
 import { ProductCard } from "@/components/ProductCard";
 
 export default function WishlistPage() {
   const { locale, wishlist } = useAtelierStore();
-  const saved = PRODUCTS.filter((p) => wishlist.includes(p.id));
+  const products = useProducts();
+  const saved = products.filter((p) => wishlist.includes(p.id));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
