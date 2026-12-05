@@ -34,7 +34,7 @@ export interface CalculatedOrder {
   itemsSummary: string[];
 }
 
-export function calculateAuthoritativeOrder(input: {
+async function calculateAuthoritativeOrder(input: {
   items: CheckoutItemPayload[];
   zoneId: string;
   splitMixedShipping?: boolean;
