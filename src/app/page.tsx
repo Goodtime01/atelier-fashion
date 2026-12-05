@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { PRODUCTS, type SectionKey } from "@/data/catalog";
+import type { SectionKey } from "@/data/catalog";
+import { useProducts } from "@/hooks/useProducts";
 import { useAtelierStore } from "@/store/useAtelierStore";
 import { TRANSLATIONS } from "@/i18n/translations";
 import { ProductCard } from "@/components/ProductCard";
@@ -16,10 +17,11 @@ const SECTION_CARDS: Array<{ key: SectionKey; image: string }> = [
 
 export default function HomePage() {
   const { locale } = useAtelierStore();
+  const products = useProducts();
   const t = TRANSLATIONS[locale];
 
-  const newArrivals = PRODUCTS.filter((p) => p.isNewArrival).slice(0, 4);
-  const bestSellers = PRODUCTS.filter((p) => p.isBestSeller).slice(0, 4);
+  const newArrivals = products.filter((p) => p.isNewArrival).slice(0, 4);
+  const bestSellers = products.filter((p) => p.isBestSeller).slice(0, 4);
 
   return (
     <div>
@@ -152,9 +154,9 @@ export default function HomePage() {
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
               {
-                name: "Etini Obop. — Uyo",
-                textEn: "My Ankara dress fit like a dream. Tailored in 8 days!",
-                textFr: "Ma robe Ankara me va à merveille. Faite sur mesure en 8 jours.!",
+                name: "Iniobong E. — Uyo",
+                textEn: "My Ankara mermaid gown fit like a dream. Tailored in 8 days!",
+                textFr: "Ma robe sirène Ankara allait parfaitement. Confectionnée en 8 jours !",
               },
               {
                 name: "Chidi O. — Lagos",
