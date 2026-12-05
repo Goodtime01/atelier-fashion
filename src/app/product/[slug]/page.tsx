@@ -4,14 +4,16 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { MessageCircle, Ruler } from "lucide-react";
-import { PRODUCTS, STORE_CONFIG, type FulfillmentKey } from "@/data/catalog";
+import { STORE_CONFIG, type FulfillmentKey } from "@/data/catalog";
+import { useProducts } from "@/hooks/useProducts";
 import { formatMoney, useAtelierStore } from "@/store/useAtelierStore";
 import { TRANSLATIONS } from "@/i18n/translations";
 import { MeasurementForm } from "@/components/MeasurementForm";
 
 export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
-  const product = PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
+  const products = useProducts();
+  const product = products.find((p) => p.slug === slug) || products[0];
 
   const { locale, currency, addToCart, savedMeasurements } = useAtelierStore();
   const t = TRANSLATIONS[locale];
@@ -70,7 +72,6 @@ export default function ProductPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
       <div className="grid gap-10 lg:grid-cols-2">
-        {/* Images */}
         <div>
           <div className="aspect-[3/4] overflow-hidden rounded-xl bg-atelier-sand">
             <img
@@ -97,7 +98,6 @@ export default function ProductPage() {
           )}
         </div>
 
-        {/* Details */}
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-atelier-goldDark">
             {t.sections[product.section]} •{" "}
@@ -113,7 +113,6 @@ export default function ProductPage() {
             {locale === "fr" ? product.descriptionFr : product.descriptionEn}
           </p>
 
-          {/* 1. Fulfillment Toggle */}
           <div className="mt-6">
             <p className="text-sm font-bold">{t.product.fulfillment}</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-3">
@@ -157,7 +156,6 @@ export default function ProductPage() {
             </div>
           </div>
 
-          {/* 2. Fabric Options */}
           <div className="mt-6">
             <p className="text-sm font-bold">{t.product.fabric}</p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -182,7 +180,6 @@ export default function ProductPage() {
             </div>
           </div>
 
-          {/* 3. Size or Custom Measurements */}
           <div className="mt-6">
             <div className="flex items-center justify-between">
               <p className="text-sm font-bold">{t.product.size}</p>
@@ -238,14 +235,12 @@ export default function ProductPage() {
             )}
           </div>
 
-          {/* MTO Clear Lead Time Banner */}
           {fulfillment !== "ready-to-wear" && (
             <div className="mt-5 rounded-md border border-atelier-gold bg-atelier-gold/15 p-3 text-xs font-semibold text-atelier-black">
               {t.product.mtoNotice}
             </div>
           )}
 
-          {/* Big Action Buttons */}
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <button type="button" onClick={handleAddToCart} className="btn-gold flex-1 text-base">
               {addedFlash ? t.product.added : t.product.addToCart}
@@ -263,7 +258,6 @@ export default function ProductPage() {
         </div>
       </div>
 
-      {/* Reviews */}
       <div className="mt-16 border-t border-atelier-sand pt-10">
         <h2 className="font-serif text-2xl font-bold">{t.product.reviews}</h2>
         {product.reviews.length === 0 ? (
