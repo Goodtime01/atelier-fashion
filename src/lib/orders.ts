@@ -53,8 +53,9 @@ async function calculateAuthoritativeOrder(input: {
   let hasRtw = false;
   const itemsSummary: string[] = [];
 
+const liveProducts = await getLiveProducts();
   for (const item of input.items) {
-    const product = PRODUCTS.find((p) => p.id === item.productId);
+    const product = liveProducts.find(p) => p.id === item.productId);
     if (!product) throw new Error("PRODUCT_NOT_FOUND");
     const qty = Math.max(1, Math.min(20, Number(item.quantity) || 1));
 
